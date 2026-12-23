@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Universal Video Downloader</title>
+<style>
+:root{--red:#ff2a2a;--bg:#060101;--ink:#fff;--mute:#b9a3a3}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.4 -apple-system,system-ui,sans-serif;min-height:100vh;
+ background:radial-gradient(circle at 82% 4%,rgba(255,40,40,.5),transparent 150px),radial-gradient(520px 360px at 90% -40px,#6d0808,transparent 75%),var(--bg);
+ padding:calc(26px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+main{max-width:520px;margin:auto}
+h1{font-size:40px;line-height:1.02;font-style:italic;font-weight:800;letter-spacing:-.03em;margin:44px 0 10px;text-shadow:0 2px 12px #000}
+h1 b{color:var(--red)}
+.sub{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#ddd;margin:0 0 22px}
+.box{border:1.5px solid var(--red);border-radius:18px;background:rgba(20,4,4,.86);box-shadow:0 0 14px rgba(255,30,30,.35),inset 0 0 18px rgba(255,30,30,.12)}
+.red{border:0;border-radius:14px;color:#fff;font:700 16px inherit;background:linear-gradient(#ff4343,#c10000);box-shadow:0 0 14px rgba(255,30,30,.55);text-decoration:none;text-align:center;display:inline-block}
+.red:disabled{opacity:.55}
+.bar{display:flex;gap:8px;align-items:center;padding:8px}
+.bar input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:inherit;font-size:17px;padding:10px 6px}
+.bar .red{padding:13px 16px}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:10px;margin:14px 0}
+.chip{text-align:center;font-size:12px;padding:10px 2px;border:1.5px solid #5a1010;border-radius:14px;color:var(--mute)}
+.chip i{display:block;width:26px;height:26px;border-radius:8px;margin:0 auto 5px;background:var(--c)}
+.chip.on{border-color:var(--red);color:#fff;box-shadow:0 0 10px rgba(255,30,30,.6)}
+.card{padding:14px;margin-bottom:14px}
+.card h2{font-size:18px;margin:0 0 12px}
+.q{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.q button{padding:12px 2px;border-radius:14px;border:1.5px solid #5a1010;background:none;color:#fff;font:600 14px inherit}
+.q button small{display:block;font-weight:400;color:var(--mute)}
+.q button[aria-pressed=true]{border-color:var(--red);background:linear-gradient(#a50f0f,#5d0505);box-shadow:0 0 12px rgba(255,30,30,.6)}
+.tg{display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:14px}
+.tg div{flex:1}.tg small{color:var(--mute)}
+.tg input{appearance:none;width:54px;height:32px;border-radius:20px;background:#3a1010;position:relative;transition:.2s;flex:none}
+.tg input::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s}
+.tg input:checked{background:var(--red)}.tg input:checked::after{left:25px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 12px}
+.head h2{margin:0;font-size:19px}.head .red{padding:11px 14px;font-size:14px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.item{display:grid;grid-template-columns:112px 1fr;gap:12px;padding:10px}
+.th{position:relative;aspect-ratio:16/11;border-radius:12px;background:linear-gradient(135deg,#5d0505,#1a0202);overflow:hidden}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th span{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.75);border-radius:6px;padding:1px 6px;font-size:12px}
+.tx{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0}
+.tx b{font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.sm{padding:10px 14px!important;font-size:15px!important}
+.bg{height:9px;border-radius:9px;background:#3a1010;margin:10px 0;overflow:hidden}.bg i{display:block;height:100%;width:0;background:var(--red);transition:width .4s}
+#msg{margin:12px 2px 0;color:#ff8f8f;min-height:1em}
+.note{margin-top:26px;font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Universal<br><b>Video</b> Downloader</h1>
+<p class="sub">Download any video from all platforms</p>
+
+<div class="box bar">
+<input id="url" placeholder="Paste video or page link here…" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Link">
+<button class="red" id="go">Get Videos</button>
+</div>
+<p id="msg" role="status"></p>
+
+<div class="box chips" id="chips">
+<div class="chip" data-s="youtube"><i style="--c:#f00"></i>YouTube</div>
+<div class="chip" data-s="instagram"><i style="--c:linear-gradient(45deg,#fd5,#e1306c,#833ab4)"></i>Instagram</div>
+<div class="chip" data-s="facebook"><i style="--c:#1877f2"></i>Facebook</div>
+<div class="chip" data-s="tiktok"><i style="--c:linear-gradient(135deg,#25f4ee,#fe2c55)"></i>TikTok</div>
+<div class="chip" data-s="more"><i style="--c:#555"></i>More</div>
+</div>
+
+<section class="box card">
+<h2>Select Quality</h2>
+<div class="q" id="q">
+<button data-q="best" aria-pressed="true">Original<small>4K / HD</small></button>
+<button data-q="1080" aria-pressed="false">1080p<small>FHD</small></button>
+<button data-q="720" aria-pressed="false">720p<small>HD</small></button>
+<button data-q="480" aria-pressed="false">480p<small>SD</small></button>
+</div>
+</section>
+
+<label class="box tg"><div><b>Download as Audio</b><br><small>MP3 (High Quality)</small></div><input type="checkbox" id="audio"></label>
+
+<section id="results" hidden>
+<div class="head"><h2>Videos (<span id="count">0</span>)</h2><button class="red" id="zip">Sab ZIP mein</button></div>
+<div class="box card" id="zp" hidden>
+<b id="zc">0 / 0</b><div class="bg"><i id="zf"></i></div><span id="zm"></span>
+<a class="red" id="zs" hidden style="display:block;margin-top:12px;padding:14px">ZIP save karein</a>
+</div>
+<ul id="list"></ul>
+</section>
+<p class="note">Sirf apne ya permission wale videos download karein. Private ya login maangne wale content kaam nahi karte. Original = jo quality platform deta hai, 4K tak.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const dur=s=>s?`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`:'';
+const S={youtube:/youtube\.com|youtu\.be/,instagram:/instagram\.com/,facebook:/facebook\.com|fb\.watch/,tiktok:/tiktok\.com|(^|\s)@/,more:/(^|[/.])x\.com|twitter\.com|pinterest\.|pin\.it|reddit\.com|vimeo\.com|snapchat\.com|dailymotion\.com|twitch\.tv|threads\.net/};
+const store={get(){try{return localStorage.getItem('zip')}catch{return null}},set(v){try{localStorage.setItem('zip',v)}catch{}}};
+let items=[],q='best';
+const say=(t)=>$('msg').textContent=t||'';
+$('url').oninput=()=>document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',S[c.dataset.s].test($('url').value)));
+$('q').onclick=e=>{const b=e.target.closest('button');if(!b)return;q=b.dataset.q;$('q').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+async function post(path,body){
+  try{const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok){say(j.error);return null}return j}
+  catch{say('Server se connect nahi hua. Dobara try karein.');return null}
+}
+async function watch(id,on){
+  for(;;){
+    let j;
+    try{const r=await fetch('/api/status/'+id);j=await r.json();if(!r.ok)return{state:'error',error:j.error}}
+    catch{await sleep(4000);continue}
+    on&&on(j);
+    if(j.state==='ready'||j.state==='error')return j;
+    await sleep(2000);
+  }
+}
+$('go').onclick=async()=>{
+  say('Videos dhoond rahe hain…');$('go').disabled=true;
+  const j=await post('/api/list',{text:$('url').value});
+  $('go').disabled=false;
+  if(!j)return;
+  say('');items=j.items;$('count').textContent=items.length;
+  $('list').innerHTML=items.map((v,i)=>`<li class="box item"><div class="th">${/^https:\/\//.test(v.thumb||'')?`<img src="${esc(v.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${v.dur?`<span>${dur(v.dur)}</span>`:''}</div><div class="tx"><b>${esc(v.title)}</b><button class="red sm" data-i="${i}">Download</button></div></li>`).join('');
+  $('results').hidden=false;
+};
+const opts=()=>({q,audio:$('audio').checked});
+$('list').onclick=async e=>{
+  const b=e.target.closest('button[data-i]');if(!b)return;
+  b.disabled=true;b.textContent='Preparing…';
+  const j=await post('/api/start',{urls:[items[+b.dataset.i].url],...opts()});
+  if(!j){b.disabled=false;b.textContent='Download';return}
+  const r=await watch(j.id);
+  if(r.state==='ready'){const a=document.createElement('a');a.className='red sm';a.href='/api/file/'+j.id;a.textContent='Save karein';b.replaceWith(a)}
+  else{b.disabled=false;b.textContent='Retry';say(r.error)}
+};
+async function track(id){
+  $('zp').hidden=false;$('zs').hidden=true;$('results').hidden=false;
+  const r=await watch(id,j=>{const n=j.done+j.failed;$('zc').textContent=`${n} / ${j.total}`;$('zf').style.width=(n/j.total*100)+'%';$('zm').textContent=j.state==='ready'?'':' Download chal raha hai. Page khula rakhein.'});
+  if(r.state==='ready'){$('zs').href='/api/file/'+id;$('zs').hidden=false;$('zm').textContent=` Taiyaar! ${r.done} videos ek ZIP mein${r.failed?`, ${r.failed} skip hue`:''}`}
+  else{store.set('');$('zm').textContent=' '+r.error}
+}
+$('zip').onclick=async()=>{
+  const j=await post('/api/start',{urls:items.map(v=>v.url),...opts()});
+  if(j){store.set(j.id);track(j.id)}
+};
+if(store.get())track(store.get());
+</script>
+</body>
+</html>
